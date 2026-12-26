@@ -2,11 +2,11 @@ cask "notepadrr" do
   arch arm: "arm64", intel: "x86_64"
   os linux: "linux-"
 
-  version "1.0.0-rc.3,83"
-  sha256 arm:          "8aaabf9b5ef5ed8481ab7958a82513895ab0346c1d48e7781051ad57016ada03",
-         intel:        "f44a340ea96c00533aa264558cefdd0c79548de5ee176b843bfecab34c355f72",
-         arm64_linux:  "bc760cee0592e30ee60b74185b46997544eb60139887d5d72724cb6291150e00",
-         x86_64_linux: "b5690905b89e4b6dc0c25ab2565bea3308b117387096af61d070e4e0199f471c"
+  version "1.0.0-rc.4,84"
+  sha256 arm:          "0f07dac554c65c3e21ab5584b30f3a1934e30c938f25b8f1d467dc437648699f",
+         intel:        "5453938f8385bc2b4127c89c42e5e756f2ced1faf7769dd57ffd31965fa57e03",
+         arm64_linux:  "4949099abc8ef0cb34188bcecd14337d7b7f9931b5040a1eccb1c37cf417f3af",
+         x86_64_linux: "3c8b8a17554af91ecb548733deb6557cf4cf805fc016ba65dbecc3bc1bfa0f40"
 
   file = "NotepadRR-#{version.csv.first}-#{version.csv.second}-#{os}#{arch}"
   file += on_system_conditional(macos: "-notarized.dmg", linux: ".AppImage")
