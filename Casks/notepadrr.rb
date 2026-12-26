@@ -2,11 +2,11 @@ cask "notepadrr" do
   arch arm: "arm64", intel: "x86_64"
   os linux: "linux-"
 
-  version "1.0.0-rc.4,84"
-  sha256 arm:          "0f07dac554c65c3e21ab5584b30f3a1934e30c938f25b8f1d467dc437648699f",
-         intel:        "5453938f8385bc2b4127c89c42e5e756f2ced1faf7769dd57ffd31965fa57e03",
-         arm64_linux:  "4949099abc8ef0cb34188bcecd14337d7b7f9931b5040a1eccb1c37cf417f3af",
-         x86_64_linux: "3c8b8a17554af91ecb548733deb6557cf4cf805fc016ba65dbecc3bc1bfa0f40"
+  version "1.0.0,85"
+  sha256 arm:          "ea36179d2ff5abf5eee56fc48f08cc58f9a109d8ff0bf0366a219b49fa55672a",
+         intel:        "035ea8c1013b77c5ea72a34c861ba20e165fde51e0644e9ebfd96432e4b687ac",
+         arm64_linux:  "910f1ee405856f9d40f1b9a03347ac838ccb4a1d5f2117359394c93e0fb97a27",
+         x86_64_linux: "6afc9d6e72084a9eecb5cf6ffacf4b4fc2116908efcc512ad5983cf77d38b4c1"
 
   file = "NotepadRR-#{version.csv.first}-#{version.csv.second}-#{os}#{arch}"
   file += on_system_conditional(macos: "-notarized.dmg", linux: ".AppImage")
@@ -42,13 +42,13 @@ cask "notepadrr" do
   desc "Text and source code editor inspired by Notepad++"
   homepage "https://github.com/0xymg/notepadrr"
 
-  # Release candidates count until there is a stable release.
+  # Only stable releases count.
   livecheck do
     url :url
-    regex(/^NotepadRR[._-]v?(\d+(?:\.\d+)+(?:-rc\.\d+)?)[._-](\d+)[._-]#{os}#{arch}(?:-notarized\.dmg|\.AppImage)$/i)
+    regex(/^NotepadRR[._-]v?(\d+(?:\.\d+)+)[._-](\d+)[._-]#{os}#{arch}(?:-notarized\.dmg|\.AppImage)$/i)
     strategy :github_releases do |json, regex|
       json.flat_map do |release|
-        next [] if release["draft"]
+        next [] if release["draft"] || release["prerelease"]
 
         release["assets"]&.filter_map do |asset|
           match = asset["name"]&.match(regex)
