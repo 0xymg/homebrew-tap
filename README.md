@@ -22,4 +22,4 @@ On a Mac, `brew upgrade` and `brew uninstall` quit NotepadRR first. On Linux, qu
 
 ## Raising the version
 
-After a release, change these values in [`Casks/notepadrr.rb`](Casks/notepadrr.rb): `version` holds the release and the build number (`"1.0.0,85"`), `sha256` has the checksums published next to the files for Apple Silicon (`arm`), Intel Macs (`intel`) and Linux (`arm64_linux` and `x86_64_linux`).
+After a release, change these values in [`Casks/notepadrr.rb`](Casks/notepadrr.rb): `version` holds the release and the build number (`"1.0.1,86"`), `sha256` has the checksums published next to the files for Apple Silicon (`arm`), Intel Macs (`intel`) and Linux (`arm64_linux` and `x86_64_linux`).
